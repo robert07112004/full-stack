@@ -28,18 +28,29 @@ const App = () => {
         number: newNumber,
       };
 
-      contactService.create(personObject).then((returnedPerson) => {
-        setPersons(persons.concat(returnedPerson));
-        setErrorMessage({
-          text: `Added ${returnedPerson.name}`,
-          type: "notification",
+      contactService
+        .create(personObject)
+        .then((returnedPerson) => {
+          setPersons(persons.concat(returnedPerson));
+          setErrorMessage({
+            text: `Added ${returnedPerson.name}`,
+            type: "notification",
+          });
+          setTimeout(() => {
+            setErrorMessage({ text: null, type: null });
+          }, 5000);
+          setNewName("");
+          setNewNumber("");
+        })
+        .catch((error) => {
+          setErrorMessage({
+            text: error.response.data.error,
+            type: "error",
+          });
+          setTimeout(() => {
+            setErrorMessage({ text: null, type: null });
+          }, 5000);
         });
-        setTimeout(() => {
-          setErrorMessage({ text: null, type: null });
-        }, 5000);
-        setNewName("");
-        setNewNumber("");
-      });
     } else if (
       window.confirm(
         `${equalsNewName.name} is already added to phonebook, replace the old number with a new one?`,
@@ -61,10 +72,18 @@ const App = () => {
           setTimeout(() => {
             setErrorMessage({ text: null, type: null });
           }, 5000);
+          setNewName("");
+          setNewNumber("");
+        })
+        .catch((error) => {
+          setErrorMessage({
+            text: error.response.data.error,
+            type: "error",
+          });
+          setTimeout(() => {
+            setErrorMessage({ text: null, type: null });
+          }, 5000);
         });
-
-      setNewName("");
-      setNewNumber("");
     }
   };
 
